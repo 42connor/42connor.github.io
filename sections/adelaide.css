@@ -1,0 +1,58 @@
+/* adelaide: owned by the adelaide section's agent.
+   Adelaide sits on its own painting (layer 7): Whistler's Symphony in Grey and Green: The Ocean
+   (1866–72, The Frick Collection; public domain, via Wikimedia Commons). The stops hang in one
+   bow from the heading and back to the margin, so the route reads as a road taken, not a column;
+   the line then puts out to sea across the whole width for San Francisco. */
+
+/* the painting: Whistler's greys held down a little so the cream ink and the type read on it */
+.canvas .paint-ocean { --b: .66; background-position: 46% 38%; --dx: -1.2%; --dy: .8%; filter: brightness(var(--b)) saturate(1.12) contrast(1.04); }
+
+/* ---------- the heading, and Connor small, where the line begins ---------- */
+#adelaide .ad-head { position: relative; max-width: 1320px; margin: 0 auto; }
+#adelaide .sec { margin-bottom: 9vh; }
+#adelaide .ad-kid { position: absolute; left: 33%; top: -1.5vh; width: min(8.6vw, 128px); --delay: .1s; }
+
+/* ---------- the stops: one bow, out from the margin and back ---------- */
+#adelaide .stop { min-height: 9.6vh; }
+/* it leaves the last stop heading straight down, so the line can turn out to sea in one sweep */
+#adelaide .stop:nth-child(1) { --x: 1%; }
+#adelaide .stop:nth-child(2) { --x: 15%; }
+#adelaide .stop:nth-child(3) { --x: 27%; }
+#adelaide .stop:nth-child(4) { --x: 35%; }
+#adelaide .stop:nth-child(5) { --x: 38%; }
+#adelaide .stop:nth-child(6) { --x: 35.5%; }
+#adelaide .stop:nth-child(7) { --x: 28%; }
+#adelaide .stop:nth-child(8) { --x: 19.5%; }
+#adelaide .stop:nth-child(9) { --x: 17%; }
+
+/* one voice: the Scouts awards in the same serif, a size down, so the two threads of those years
+   read as one life rather than a job list with footnotes */
+#adelaide .stop b { font: 400 clamp(22px, 2vw, 29px)/1.2 var(--serif); letter-spacing: 0; color: var(--light); }
+#adelaide .stop.is-award b { font: 400 clamp(17px, 1.42vw, 21px)/1.25 var(--serif); color: var(--soft); }
+#adelaide .stop span { margin-left: 14px; font: 500 13px/1 var(--sans); color: var(--soft); font-variant-numeric: tabular-nums; }
+#adelaide .stop { text-shadow: 0 1px 2px rgba(6, 10, 12, .6), 0 0 24px rgba(6, 10, 12, .45); }
+
+/* ---------- stickers: stuck beside their stops, in the space inside the bow ---------- */
+#adelaide .ad-ph.stk { position: absolute; }
+#adelaide .ad-medals { left: 2%; top: 7vh; width: min(16vw, 236px); --delay: .1s; }
+#adelaide .ad-coat { left: 50%; top: -14vh; width: min(12.6vw, 186px); --delay: .1s; }
+
+/* ---------- the crossing: open water before San Francisco ---------- */
+#adelaide .sea { height: 96vh; }
+
+/* ---------- phones and tablets ---------- */
+@media (max-width: 959px) {
+  #adelaide .sec { margin-bottom: 6vh; }
+  #adelaide .ad-kid { left: auto; right: 7%; top: -1.5vh; width: 21vw; max-width: 120px; }
+  #adelaide .stop { min-height: 7.6vh; flex-wrap: wrap; padding-left: calc(var(--x) * .62); }
+  /* the labcoat makes the last leg long here: let it run straight down and lean out to sea */
+  #adelaide .stop:nth-child(8) { --x: 16%; }
+  #adelaide .stop:nth-child(9) { --x: 19%; }
+  #adelaide .stop b { font-size: 20px; }
+  #adelaide .stop.is-award b { font-size: 16.5px; }
+  #adelaide .stop span { margin-left: 10px; font-size: 13px; }
+  #adelaide .stop .ad-ph.stk { position: static; flex: none; }
+  #adelaide .ad-medals { width: 42vw; max-width: 280px; margin: 12px 0 14px 15vw; }
+  #adelaide .ad-coat { width: 32vw; max-width: 210px; margin: 12px 0 10px auto; margin-right: 4vw; }
+  #adelaide .sea { height: 74vh; }
+}

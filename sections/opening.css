@@ -1,0 +1,61 @@
+/* opening: owned by the opening section's agent
+   The first screen (#top) and his lines read along (#hello). */
+
+/* ---------- #top: the name ---------- */
+/* the role reads as a line under his name, not a label: sentence case, his serif's quiet partner */
+.open .role {
+  margin-top: clamp(16px, 1.8vw, 28px);
+  font: 400 clamp(16px, 1.45vw, 22px)/1.35 var(--sans);
+  letter-spacing: .005em; text-transform: none;
+  color: var(--light); opacity: .84;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .5), 0 0 24px rgba(8, 12, 16, .45);
+}
+.open .name { text-shadow: 0 1px 2px rgba(20, 16, 10, .22), 0 2px 34px rgba(12, 18, 22, .34); }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* ---------- the window rises from below the screen ----------
+     It used to come up from mid-screen behind a soft horizon mask, which showed as a smeared band;
+     now it starts under the bottom edge (main.js: horizon = vh) with the mask off, so it comes up
+     whole, a solid thing with its shadow. --e is the opening's progress (main.js, on .stage). */
+  .js .rise.is-masked { -webkit-mask-image: none; mask-image: none; }
+  /* until main.js has placed it, it isn't shown (no flash of the finished window on a slow load) */
+  .js .open .stage:not([style*="--e"]) .rise { visibility: hidden; }
+  /* the name stays: the window comes up under it and the opening ends as a page, his name over his photo */
+  .js .open .name { opacity: 1; }
+}
+@media (min-width: 960px) {
+  .open .piece-hero { align-self: end; margin-bottom: 5vh; margin-bottom: 5svh; width: min(52vw, 860px, calc((100svh - 400px) * 1.333)); }
+}
+
+/* ---------- #hello: the Monet Shot hand presses each sticker on (sections/opening.js) ---------- */
+.mc { position: fixed; inset: 0; z-index: 20; pointer-events: none; opacity: 0; transition: opacity .35s ease; }
+.mc.is-on { opacity: 1; }
+.mc-cursor {
+  position: absolute; left: 0; top: 0;
+  transform-origin: 6px 3px; transition: scale .14s ease;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, .35));
+}
+.mc-cursor.is-down { scale: .82; }
+.mc-ripple {
+  position: absolute; left: 0; top: 0; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, .9); opacity: 0; scale: .3;
+}
+.mc-ripple.is-on { animation: mc-ripple .7s cubic-bezier(.2, .7, .1, 1); }
+@keyframes mc-ripple { from { opacity: 1; scale: .3; } to { opacity: 0; scale: 1.4; } }
+/* the sticker lands a beat after the reading reaches it, so the hand is there to press it */
+#hello .stk { --delay: .3s; }
+@media (prefers-reduced-motion: reduce) { .mc { display: none; } }
+
+/* ---------- #hello: his lines, read along (says.js) ---------- */
+/* words far ahead of the reading start nearly invisible (says.js brings the next few up to dim) */
+.js #hello .ln .w { opacity: .06; }
+/* a deeper pool of shade under the writing: the dim words and the gold both sit on it */
+#hello .ra-stage::before { background: radial-gradient(70% 62% at 30% 46%, rgba(12, 17, 21, .48), rgba(12, 17, 21, .2) 60%, transparent 100%); }
+@media (max-width: 959px) {
+  #hello .ra-stage::before { background: radial-gradient(110% 60% at 40% 44%, rgba(12, 17, 21, .46), rgba(12, 17, 21, .18) 66%, transparent 100%); }
+}
+
+/* phones: the take's zoom stays a camera move, not a crop that cuts his name in half */
+@media (max-width: 959px) {
+  html.hx-zoomed .canvas, html.hx-zoomed .open .name { scale: 1.12; }
+}

@@ -9,7 +9,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const narrow = matchMedia('(max-width: 959px)');
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
-const DIM = 0.22, DONE = 0.56;
+const DIM = 0.22, DONE = 0.56, FAR = 0.06, LOOK = 14;
 
 // wrap every word in a span, keeping links, asides and emphasis around them
 function words(el) {
@@ -102,7 +102,9 @@ if (!calm) {
     // #hello: only while it is near the screen
     if (sy > trackTop - vh * 1.2 && sy < trackTop + trackSpan + vh * 1.2) {
       const f = clamp((sy - trackTop) / trackSpan) * U;
-      for (const w of all) set(w, DIM + (1 - DIM) * clamp(f - w.s));
+      // read words light; the next few wait, dim; words further on are barely there, so the
+      // page ahead doesn't lie over the painting as a grey haze
+      for (const w of all) set(w, f >= w.s ? DIM + (1 - DIM) * clamp(f - w.s) : FAR + (DIM - FAR) * smooth(w.s - LOOK, w.s - 1, f));
       const y = Math.round((anchor - readY(f)) * 2) / 2;
       if (y !== ty) { ty = y; text.style.transform = `translate3d(0, ${y}px, 0)`; }
       for (const L of lines) set(L, (1 - (1 - DONE) * smooth(L.e + 0.3, L.e + 2.2, f)) * (0.25 + 0.75 * smooth(vh * 0.07, vh * 0.26, y + L.yb)));

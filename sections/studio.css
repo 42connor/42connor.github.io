@@ -1,0 +1,63 @@
+/* studio: owned by the studio section's agent.
+   Behind it: Georges Demenÿ, [Fencer], 1906, gelatin silver print (The Met, Open Access CC0):
+   a lunge recorded as thin lines of light, motion capture eighty years early.
+   On it: his line beside Frontier Tower; the room as one window seen by three cameras;
+   then what the rig makes, a body and a hand. */
+
+/* ---------- the print ---------- */
+.paint.paint-studio { --b: .9; background-position: 62% 46%; --dx: -1.2%; --dy: -.8%; }
+@media (max-width: 959px) and (orientation: portrait) {
+  .paint.paint-studio { background-position: 60% 50%; }
+}
+
+/* ---------- layout ---------- */
+.part-studio { padding-bottom: 12vh; }
+.part-studio .sec { margin-bottom: 6vh; }
+
+.clips.st-grid {
+  max-width: 1320px; margin: 0 auto;
+  display: grid; gap: 0 6vw; align-items: start;
+  grid-template-columns: minmax(0, 1fr) min(23vw, 330px);
+  grid-template-areas: "lead tower" "room room";
+}
+.st-grid .clip:nth-child(n) { margin-top: 0; }
+.st-grid > .lead { grid-area: lead; margin: 0; }
+.st-tower { grid-area: tower; margin: 2vh 3vw 0 0; }
+.st-tower img { aspect-ratio: 3 / 4; object-fit: cover; }
+
+/* the room: three phones' views of the same capture floor, set edge to edge in one window */
+.st-room { grid-area: room; justify-self: center; margin-top: 18vh; }
+.st-tri {
+  --h: min(77vh, 780px, calc((100vw - 2 * var(--gut)) * .585));
+  display: grid; grid-template-columns: repeat(3, calc(var(--h) * 9 / 16)); gap: 3px;
+  background: #0d0f12;
+}
+.st-tri .clip { position: relative; }
+.st-tri video { aspect-ratio: 9 / 16; object-fit: cover; }
+.st-room .label { margin-top: 26px; }
+
+/* what it makes: the captured body, the captured hand */
+.st-made {
+  max-width: 1320px; margin: 22vh auto 0;
+  display: flex; justify-content: center; align-items: flex-start; gap: 4vw;
+}
+.st-made .piece { width: min(21vw, 300px); margin: 0; }
+.st-made .piece-hand { margin-top: 16vh; }
+.st-clip video { aspect-ratio: 9 / 16; object-fit: cover; }
+.st-made .label { width: max-content; max-width: 42ch; }
+
+@media (max-width: 959px) {
+  .clips.st-grid { display: block; }
+  .st-grid > .lead { margin-bottom: 13vh; }
+  .st-room { margin: 0; }
+  /* one big view and two small ones stacked beside it: the same window, the same height */
+  .st-tri { --h: auto; grid-template-columns: 2fr 1fr; grid-template-rows: auto auto; width: 100%; }
+  .st-tri .clip:first-child { grid-row: span 2; }
+  .st-tri .clip:first-child video { height: 100%; aspect-ratio: auto; }
+  .st-tower { width: 64%; margin: 14vh 0 0 auto; }
+  .st-made { display: block; margin-top: 14vh; }
+  .st-made .piece { width: 47%; }
+  .st-made .st-body { margin-left: auto; }
+  .st-made .piece-hand { margin: -16vh 0 0; }
+  .st-made .label { max-width: calc(100vw - 2 * var(--gut) - 10px); }
+}

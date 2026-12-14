@@ -1,0 +1,79 @@
+/* hackathons: owned by the hackathons section's agent.
+
+   The plate: Schongauer's Angel Gabriel stands cut into the steel on the right (data-x .72 on the
+   layer). The work lies on the steel to his left, in one column that stops short of him
+   (--hk-col and --hk-x come from sections/hackathons.js, which works out where he stands):
+   the photos are prints laid on the plate, each throwing a short shadow away from the plate's
+   light; the Common Ground site is a screen set into the plate, its recess shadowed on the side
+   the light comes from. On a phone he stands behind the whole column and shows between the pieces. */
+
+/* before the plate's WebGL is up, its layer shows the raw steel photograph, much brighter than the lit plate:
+   hold it down to the plate's own tone so the crossfade doesn't flash grey (the canvas draws over this) */
+.canvas .paint-plate[data-engraving*="schongauer"]::before { content: ""; position: absolute; inset: 0; background: rgba(13, 15, 18, .74); }
+
+.hk { --hk-x: max(0px, calc((100% - 1320px) / 2)); --hk-col: min(100%, 52vw); --hk-gap: clamp(14px, 1.4vw, 22px); padding-top: 34vh; padding-bottom: 24vh; }
+.hk > .sec { max-width: none; margin: 0 0 6vh var(--hk-x); }
+
+/* his two lines, as one lead: the bridge quieter, above */
+.hk .hk-lead { width: var(--hk-col); max-width: 17ch; margin: 0 0 26vh var(--hk-x); font-size: clamp(32px, 3.5vw, 58px); line-height: 1.1; letter-spacing: -.008em; }
+.hk .hk-lead .bridge { font-size: .5em; line-height: 1.3; margin-bottom: .6em; }
+
+/* each win: its line, then its pictures, all inside the column */
+.hk-win { position: relative; width: var(--hk-col); margin: 0 0 0 var(--hk-x); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--hk-gap); align-items: start; }
+.hk-win + .hk-win { margin-top: 26vh; }
+.hk .hk-line { grid-column: 1 / -1; max-width: 21ch; margin: 0 0 6vh; font-size: clamp(28px, 2.7vw, 44px); line-height: 1.16; }
+/* "(we won 2nd place!)": his aside, in his voice, so in the same serif, just quieter */
+.hk .hk-line .aside { font: inherit; font-size: .72em; color: var(--soft); white-space: nowrap; }
+
+.hk .piece { position: relative; width: auto; margin: 0; }
+.hk .label { margin-top: 18px; }
+/* 8090: the photo with Chamath across the column; the pitch, then the site, stepping down */
+.hk .piece-chamath { grid-column: 1 / -1; }
+.hk .piece-pitch { grid-column: 1 / 8; margin-top: 14vh; }
+.hk .piece-cg { grid-column: 4 / 13; margin-top: 9vh; }
+/* Impossibl: the demo and the night, side by side, the night a step lower */
+.hk .piece-demo { grid-column: 1 / 6; }
+.hk .piece-fabio { grid-column: 6 / 13; margin-top: 16vh; }
+
+/* ---------- prints on the plate ---------- */
+.hk .hk-print {
+  border-radius: 3px;
+  /* where the print meets the steel: a hairline of shade and a tight contact shadow (the soft one is .hk-shadow) */
+  box-shadow: 0 0 0 1px rgba(4, 5, 7, .42), 0 1px 3px rgba(4, 5, 7, .5);
+}
+.hk .hk-print::after { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07); }
+/* the soft shadow under each print, thrown away from the plate's light (moved by hackathons.js, transform only) */
+.hk-shadow {
+  position: absolute; left: 0; top: 0; width: 100%; height: var(--h, 0px); border-radius: 3px; pointer-events: none;
+  box-shadow: 0 0 14px rgba(3, 4, 6, .5), 0 0 44px -6px rgba(3, 4, 6, .4);
+  will-change: transform;
+}
+.hk .hk-print, .hk .hk-inset { z-index: 1; }
+
+/* ---------- the Common Ground site: a screen set into the plate ---------- */
+/* the window clips to the site's first screen (its hero is 1280 x ~920 at this width), so the next section's green never shows as a strip */
+.hk .hk-inset { aspect-ratio: 1280 / 912; border-radius: 2px; box-shadow: 0 1px 0 rgba(255, 255, 255, .1), 0 -1px 0 rgba(0, 0, 0, .35); }
+.hk .hk-inset::after { z-index: 3; box-shadow: inset 0 0 0 1px rgba(4, 5, 7, .7); }
+/* the recess: its wall nearest the light shades the screen's edge (hackathons.js slides it, transform only; the window clips it) */
+.hk-recess {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  box-shadow: inset 0 0 12px 1px rgba(3, 4, 6, .68), inset 0 0 2px 1px rgba(3, 4, 6, .55);
+  will-change: transform;
+}
+
+/* ---------- phones and narrow screens: one column over the whole plate ---------- */
+@media (max-width: 959px) {
+  .hk { --hk-x: 0px; --hk-col: 100%; padding-top: 24vh; }
+  .hk .hk-lead { max-width: 15ch; margin-bottom: 22vh; font-size: clamp(30px, 8.4vw, 44px); }
+  .hk-win { grid-template-columns: repeat(6, minmax(0, 1fr)); column-gap: 14px; }
+  .hk-win + .hk-win { margin-top: 22vh; }
+  .hk .hk-line { margin-bottom: 4vh; font-size: clamp(25px, 6.8vw, 34px); }
+  .hk .hk-line .aside { white-space: normal; }
+  .hk .piece-chamath { grid-column: 1 / -1; }
+  .hk .piece-pitch { grid-column: 1 / 6; margin-top: 10vh; }
+  .hk .piece-cg { grid-column: 1 / -1; margin-top: 8vh; }
+  .hk .piece-demo { grid-column: 1 / 5; }
+  .hk .piece-fabio { grid-column: 3 / 7; margin-top: 7vh; }
+  .hk .label { margin-top: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .hk-shadow, .hk-recess { will-change: auto; } }

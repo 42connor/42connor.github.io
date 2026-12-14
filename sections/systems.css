@@ -1,0 +1,72 @@
+/* systems: owned by the systems section's agent.
+   The servers by name, on the steel plate with the RIVA 128ZX die cut into it
+   (ornaments/plate/systems-riva-lines.webp: the die's own edges as thin straight cuts, its memory
+   arrays' bit columns in gold; made from Fritzchens Fritz's CC0 photograph).
+   QuickBooks has no window: the die's gold memory stands beside it. Then Don't Die with its site,
+   then the NFBA pilot under his line about environmental reporting, then the others by name. */
+
+.part-systems { padding-bottom: 30vh; }
+.part-systems .sys-lead { margin-bottom: 12vh; }
+.part-systems .sys-lead .bridge { margin: 0; }
+
+/* the names and lists carry .l-line only so the route's line breaks around them (route.js); undo its type */
+.srv-name.l-line { margin-top: 0; }
+
+/* every server: its name large, what it does in plain lines underneath */
+.srv { position: relative; max-width: 1320px; margin-left: auto; margin-right: auto; }
+.srv-name {
+  font: 400 clamp(46px, 5.6vw, 92px)/.98 var(--serif); letter-spacing: -.012em; color: var(--light);
+  text-shadow: 0 2px 30px rgba(0, 0, 0, .45);
+}
+.srv-meta { margin-top: clamp(12px, 1.2vw, 18px); text-shadow: 0 1px 2px rgba(0, 0, 0, .55), 0 0 18px rgba(0, 0, 0, .4); }
+.srv-does { list-style: none; margin: clamp(22px, 2.6vw, 34px) 0 0; padding: 0; max-width: 34em; }
+.srv-does li {
+  font: 400 clamp(16px, 1.22vw, 18px)/1.45 var(--sans); color: var(--light); text-wrap: pretty;
+  padding: .42em 0; text-shadow: 0 1px 2px rgba(0, 0, 0, .6), 0 0 22px rgba(0, 0, 0, .45);
+}
+/* a soft pool of shade under the words, so the light's streak across the steel never washes them out */
+.srv-qb::before, .srv-dd figcaption::before, .srv-nfba::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  inset: -8vh -10vw -8vh -12vw;
+  background: radial-gradient(closest-side, rgba(6, 8, 12, .5), rgba(6, 8, 12, .2) 62%, transparent);
+}
+.srv-qb, .srv-dd figcaption, .srv-nfba { isolation: isolate; }
+
+/* QuickBooks: the left half; the plate's gold memory banks fill the right */
+.srv-qb > * { max-width: min(620px, 48%); }
+.srv-qb .srv-does { max-width: min(640px, 50%); }
+
+/* Don't Die: its site on the right, what it does on the left, level with the window's foot */
+.srv-dd {
+  margin-top: 30vh; width: auto;
+  display: grid; grid-template-columns: minmax(0, 36%) minmax(0, 1fr); column-gap: 6vw; align-items: end;
+}
+.srv-dd .win { grid-column: 2; grid-row: 1; }
+.srv-dd figcaption { grid-column: 1; grid-row: 1; position: relative; padding-bottom: 2px; }
+.srv-dd .srv-does { max-width: none; }
+
+/* the NFBA pilot: his line about environmental reporting leads into it, on the right */
+.srv-nfba { margin-top: 30vh; padding-left: 50%; }
+.srv-nfba .sys-env { margin: 0 0 7vh; max-width: 22ch; font-size: clamp(24px, 2.3vw, 38px); }
+.srv-nfba > p.l-line { max-width: 30em; margin-top: 18px; font-size: clamp(16px, 1.22vw, 18px); text-shadow: 0 1px 2px rgba(0, 0, 0, .6), 0 0 22px rgba(0, 0, 0, .45); }
+.srv-nfba .l-links { margin-top: 16px; }
+
+/* the others, by name */
+.srv-also {
+  list-style: none; padding: 0; max-width: 1320px; margin: 30vh auto 0;
+  display: flex; flex-wrap: wrap; gap: 4vh clamp(40px, 6vw, 110px);
+}
+.srv-also li { display: flex; flex-direction: column; gap: 10px; text-shadow: 0 1px 2px rgba(0, 0, 0, .55), 0 0 22px rgba(0, 0, 0, .45); }
+.srv-also b { font: 400 clamp(30px, 2.8vw, 46px)/1 var(--serif); letter-spacing: -.005em; color: var(--light); }
+.srv-also span { font: 400 13px/1.4 var(--sans); letter-spacing: .03em; color: var(--soft); }
+
+@media (max-width: 959px) {
+  .part-systems .sys-lead { margin-bottom: 8vh; }
+  .srv-qb > *, .srv-qb .srv-does { max-width: none; }
+  .srv-dd { display: block; margin-top: 20vh; }
+  .srv-dd figcaption { margin-top: 30px; }
+  .srv-nfba { padding-left: 0; margin-top: 20vh; }
+  .srv-nfba .sys-env { margin-bottom: 5vh; }
+  .srv-also { margin-top: 20vh; flex-direction: column; gap: 28px; }
+  .srv-qb::before, .srv-dd figcaption::before, .srv-nfba::before { inset: -4vh -16px; }
+}

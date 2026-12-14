@@ -47,16 +47,20 @@ async function take() {
     // once the zoom has settled nothing moves for a moment: the page uses it to start the live pieces
     await wait(1300); dispatchEvent(new Event('take:still'));
     await wait(600);
-    zoomAt(tx, ty, false); await wait(1100); if (stopped) break;
-    await glide(innerWidth * 0.82, innerHeight * 0.32, 1500); await wait(400); await click();
-    await wait(900);
-    await glide(innerWidth + 60, innerHeight * 0.86, 1400);
-    await wait(2200);
+    zoomAt(tx, ty, false); await wait(900); if (stopped) break;
+    // one click, one zoom: then the hand leaves the frame the way it came
+    await glide(innerWidth + 60, innerHeight * 0.9, 1500);
+    await wait(3600);
   }
 }
 if (rec && !calm) {
   addEventListener('scroll', () => {
-    if (scrollY > 30 && !stopped) { stopped = true; root.classList.remove('hx-zoomed'); rec.style.display = 'none'; }
+    // the page has started moving: the take ends (the hand fades rather than vanishing mid-glide)
+    if (scrollY > 30 && !stopped) {
+      stopped = true; root.classList.remove('hx-zoomed');
+      cur.style.transition = 'opacity .45s ease'; cur.style.opacity = '0';
+      setTimeout(() => { rec.style.display = 'none'; }, 500);
+    }
   }, { passive: true });
   // the take begins when the site does (with the music: sound.js fires 'site:start')
   const begin = () => setTimeout(() => { if (scrollY < 30) take(); else stopped = true; }, 1600);

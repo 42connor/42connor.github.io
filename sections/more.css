@@ -1,0 +1,82 @@
+/* more: owned by the more section's agent
+   His line, three windows at three depths, then his closing lines. The last line holds in the
+   middle of the screen while night comes down over Turner's Venice (sections/more.js) and the End
+   begins at night. */
+
+/* the painting: more of Turner's sky, so his crescent moon is in the frame */
+.canvas .paint:nth-child(6) { background-position: 50% 20%; }
+@media (max-width: 959px) { .canvas .paint:nth-child(6) { background-position: 35% 50%; } }
+
+/* night over the painting (more.js sets its opacity): the sky goes first,
+   the glow on the water last, the way dusk goes; multiplied, so it dims the paint, not greys it */
+.more-dusk, .more-night {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0; will-change: opacity;
+}
+/* Turner's crescent, cut from the painting's own pixels and laid back over the dark (more.js) */
+.more-moon { position: absolute; left: 0; top: 0; pointer-events: none; }
+.more-dusk {
+  mix-blend-mode: multiply;
+  background: linear-gradient(to bottom,
+    #0b0f2c 0%, #191b3d calc(var(--hz, 70%) - 34%), #4c3048 calc(var(--hz, 70%) - 9%),
+    #7c4a42 var(--hz, 70%), #33263a calc(var(--hz, 70%) + 13%), #10121e 100%);
+}
+/* and the last of the light: a plain dark that meets the End's night */
+.more-night { background: #05060d; }
+
+/* ---------- the section ---------- */
+.part-more { padding-bottom: 0; }
+.part-more > .lead { margin-bottom: 16vh; }
+
+/* three windows, three sizes: the weekly show is the big one, webpaper runs live beside it,
+   the thesis lies lower, the smallest. Each floats at its own depth (more.js) */
+.part-more .trio {
+  max-width: 1320px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 2vw; align-items: start;
+}
+.part-more .trio .piece { margin-top: 0; }
+.part-more .trio .more-sfn { grid-column: 1 / 8; grid-row: 1; }
+.part-more .trio .more-wp { grid-column: 9 / 13; grid-row: 1; margin-top: 34vh; }
+.part-more .trio .more-thesis { grid-column: 4 / 8; grid-row: 2; margin-top: 16vh; width: 92%; justify-self: end; }
+.part-more .trio .win img { aspect-ratio: 4 / 3; object-fit: cover; }
+.part-more .trio .win, .part-more .trio .label { transform: translate3d(0, var(--py, 0px), 0); }
+
+/* the middle line, after the work */
+.part-more .say-end { padding-top: 30vh; gap: 0; }
+.part-more .say-mid { max-width: 21ch; margin-right: 4vw; }
+
+/* the last line: it rises to the middle of the screen and holds there while the light goes */
+.more-close { position: relative; height: 250vh; margin-top: 12vh; }
+.more-hold {
+  position: sticky; top: 0; height: 100vh; height: 100svh;
+  display: grid; place-items: center; padding: 0 var(--gut);
+}
+.more-last {
+  font: 400 clamp(38px, 5vw, 84px)/1.07 var(--serif); letter-spacing: -.012em;
+  max-width: 17ch; text-align: center; text-wrap: balance;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .45), 0 2px 28px rgba(0, 0, 0, .38);
+}
+/* the aside drops to its own quiet line, between "help" and "and wants" */
+.more-last .aside { display: block; margin: .55em 0 .5em; font-size: .34em; letter-spacing: .02em; }
+.js .more-last .w { opacity: .2; }
+
+@media (max-width: 959px) {
+  .part-more > .lead { margin-bottom: 10vh; }
+  .part-more .trio { grid-template-columns: 1fr; row-gap: 11vh; }
+  .part-more .trio .piece:nth-child(n) { grid-column: 1; grid-row: auto; margin-top: 0; }
+  .part-more .trio .more-sfn { width: 100%; }
+  .part-more .trio .more-wp { width: 80%; justify-self: end; }
+  .part-more .trio .more-thesis { width: 70%; justify-self: start; }
+  .part-more .say-end { padding-top: 20vh; }
+  .part-more .say-mid { margin-right: 0; }
+  .more-close { height: 210vh; margin-top: 4vh; }
+  .more-last { font-size: clamp(34px, 9.4vw, 46px); line-height: 1.1; max-width: 13ch; }
+  .more-last .aside { font-size: .42em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .more-close { height: auto; margin-top: 0; padding: 30vh 0 20vh; }
+  .more-hold { position: static; height: auto; }
+  .js .more-last .w { opacity: 1; }
+}
+
+/* while the last line holds, the route's pen keeps out of the words (the line itself breaks round them, more.js) */
+html.more-holding .route .pen { opacity: 0; transition: opacity .4s ease; }

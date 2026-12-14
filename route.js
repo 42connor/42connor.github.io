@@ -90,14 +90,20 @@ function layout() {
   win('.piece-hand .win');
   // Evolve: 8090
   const ev = box($('#hackathons .sec'));
-  add(small ? W * 0.72 : W * 0.58, ev.cy + (small ? vh * 0.02 : 0), { ring: '8090', mark: '8090', side: small ? 'b' : 'r' });
+  // on a wide screen the ring sits just past the heading, clear of the angel engraved on the right of the plate
+  const evT = textBox($('#hackathons .sec'));
+  add(small ? W * 0.72 : Math.min(W * 0.58, evT ? evT.x + evT.w + 64 : W), ev.cy + (small ? vh * 0.02 : 0), { ring: '8090', mark: '8090', side: small ? 'b' : 'r' });
   ['.piece-chamath .win', '.piece-pitch .win', '.piece-cg .win', '.piece-demo .win',
    '.piece-monet .win', '.win-film',
    '.pad:nth-child(3) .win', '.pad:nth-child(5) .win', '.pad:nth-child(7) .win',
    '.piece-mcp .win', '.piece-gfn .win',
-   '.trio .piece:nth-child(1) .win', '.trio .piece:nth-child(2) .win', '.trio .piece:nth-child(3) .win',
-   '.win-me'].forEach(win);
-  P[P.length - 1].ring = 'end';
+   '.trio .piece:nth-child(1) .win', '.trio .piece:nth-child(2) .win', '.trio .piece:nth-child(3) .win'].forEach(win);
+  // the end: straight down any [data-route] spine (the credits roll between its columns), then home
+  document.querySelectorAll('[data-route]').forEach((el) => { const b = box(el); add(b.cx, b.y); add(b.cx, b.y + b.h); });
+  // home: the line comes to rest just above his name
+  const endName = $('.end-name');
+  if (endName) { const b = box(endName); add(W * 0.5, b.y - vh * 0.07, { ring: 'end' }); }
+  else P[P.length - 1].ring = 'end';
 
   const segs = segments(P);
   const iF = segs.findIndex((s) => s.flight);
@@ -173,6 +179,9 @@ function layout() {
   document.querySelectorAll('.l-head, .l-line, .l-links, .sec, .lead, .say p, .pad figcaption, .stop b, .stop span, .film-play, .mark').forEach((el) => {
     const t = el.classList.contains('mark') || el.classList.contains('film-play') ? { x: parseFloat(el.style.left) || box(el).x, y: parseFloat(el.style.top) || box(el).y, w: el.offsetWidth, h: el.offsetHeight } : textBox(el);
     if (!t) return;
+    // a label whose layout box lies outside its own section (the read-along's stacked lines on phones) is drawn elsewhere: no gap
+    const home = el.closest('section, footer');
+    if (home) { const hb = box(home); if (t.y > hb.y + hb.h || t.y + t.h < hb.y) return; }
     const r = document.createElementNS(NS, 'rect');
     r.setAttribute('x', f(t.x - PAD)); r.setAttribute('y', f(t.y - PAD * .6));
     r.setAttribute('width', f(t.w + PAD * 2)); r.setAttribute('height', f(t.h + PAD * 1.2)); r.setAttribute('rx', '8');

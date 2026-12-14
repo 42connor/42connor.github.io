@@ -10,11 +10,13 @@ const easeOut = (t) => 1 - Math.pow(1 - t, 3);
 const paints = [...document.querySelectorAll('.paint')];
 const CREDITS = [
   'Vincent van Gogh, Almond Blossom',
-  'Claude Monet, Water Lilies',
-  'Vincent van Gogh, The Starry Night',
+  'Georges Demenÿ, Fencer, 1906',
+  'Martin Schongauer, The Angel Gabriel',
   'Katsushika Hokusai, The Great Wave off Kanagawa',
-  'Claude Monet, Poppy Field',
+  'NVIDIA RIVA 128ZX, 1998 (Fritzchens Fritz)',
   'J. M. W. Turner, San Giorgio, sunset',
+  '',
+  'James McNeill Whistler, Symphony in Grey and Green: The Ocean',
 ];
 // decode each painting ahead of time (off the main thread) so a crossfade never waits on it
 const load = (p) => {
@@ -72,7 +74,7 @@ function opening() {
   const span = open.offsetHeight - vh;
   const p = clamp(-open.getBoundingClientRect().top / span);
   const e = smooth(0.02, 0.8, p);
-  const horizon = vh * 0.5;
+  const horizon = vh;                          // the bottom of the screen (the opening's own css drops the old mid-screen mask)
   const y0 = horizon + 40 - baseTop;           // the window starts just under the horizon
   const y = y0 * (1 - e);
   const s = 0.9 + 0.1 * e;
@@ -113,7 +115,7 @@ function frame() {
   const z = whichPainting();
   if (z) {
     show(z.i);
-    navLinks.forEach((a) => a.classList.toggle('is-here', a.getAttribute('href') === `#${({ contact: 'more' })[z.id] || z.id}`));
+    navLinks.forEach((a) => a.classList.toggle('is-here', a.getAttribute('href') === `#${({ contact: 'more', end: 'more' })[z.id] || z.id}`));
   }
   credit.classList.toggle('is-gone', foot.getBoundingClientRect().top < innerHeight * 0.75);
   if (!calm) { opening(); pond(); }

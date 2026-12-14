@@ -204,6 +204,9 @@ function start(img) {
     const top = document.getElementById('hello');
     const end = top && top.offsetHeight ? top.offsetTop + top.offsetHeight - innerHeight * .6 : innerHeight * 3;
     if (paint0 && paint0.classList.contains('is-on') && scrollY < end) return 'hawk';
+    // and at the very end, on the last plate: they come home
+    const fin = document.querySelector('.end-in');
+    if (fin && fin.getBoundingClientRect().top < innerHeight * .6) return 'hawk';
     return 'away';
   }
   // the trio's width on screen
