@@ -1,0 +1,64 @@
+/* VOICE work: the CV, read by hiring managers and collaborators, printed as often as scrolled
+   IDEA the home page's screening-room ground carried into a plain ledger of roles
+   PICTURE none beyond his avatar; the name in condensed display type is the picture
+   COLOUR near-black #0f1011, warm white type, grey for detail, cobalt #6f93ff for links and the year column; prints black on white
+   TYPE Big Shoulders Display for the name and section heads + Red Hat Text for everything read
+   LAYOUT one 760px reading column; section heads ruled in cobalt; role and year sit under each employer */
+:root{
+  --bg:#0f1011;--bg-2:#17181a;--ink:#f2f0eb;--ink-2:#b4b2ac;--ink-3:#8a8882;--rule:#2b2c2f;--accent:#6f93ff;
+  --display:'Big Shoulders Display',Impact,'Arial Narrow',sans-serif;--text:'Red Hat Text',system-ui,sans-serif;
+  --gut:max(5vw,16px);color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--text);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:var(--accent);text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{color:var(--ink)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:16px;top:16px;z-index:20;background:var(--bg-2);padding:8px 12px}
+
+.bar{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:16px;
+  padding:calc(14px + env(safe-area-inset-top,0px)) max(var(--gut),env(safe-area-inset-right,0px)) 14px max(var(--gut),env(safe-area-inset-left,0px));
+  background:rgba(15,16,17,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.bar-name{font:800 22px/1 var(--display);color:var(--ink);text-decoration:none;white-space:nowrap}
+.bar nav{display:flex;align-items:center;gap:clamp(14px,2.4vw,28px);font:500 15px/1 var(--text)}
+.bar nav a,.bar nav button{color:var(--ink-2);text-decoration:none;background:none;border:0;padding:0;font:inherit;cursor:pointer}
+.bar nav a:hover,.bar nav button:hover{color:var(--ink)}
+
+.cv-main{max-width:760px;margin:0 auto;padding:clamp(40px,8vh,88px) var(--gut) clamp(48px,8vh,96px)}
+.cv-head{margin-bottom:clamp(32px,5vh,56px)}
+.cv-avatar{display:block;width:72px;height:72px;border-radius:50%;object-fit:cover;margin-bottom:20px}
+.cv-head h1{margin:0;font:800 clamp(64px,11vw,120px)/.9 var(--display)}
+.cv-head .label{margin:14px 0 0;font:400 clamp(19px,2vw,22px)/1.4 var(--text);color:var(--ink-2)}
+.cv-contact{display:flex;flex-wrap:wrap;gap:6px 20px;margin:18px 0 0;font:500 15px/1.5 var(--text);overflow-wrap:anywhere}
+
+.cv-main section{padding-top:clamp(28px,4vh,44px)}
+.cv-main h2{margin:0 0 16px;padding-top:12px;border-top:2px solid var(--accent);font:800 clamp(32px,3.4vw,40px)/1 var(--display)}
+.cv-main h3{margin:22px 0 8px;font:600 19px/1.35 var(--text);color:var(--ink)}
+.cv-main h3 a{color:var(--ink)}
+.cv-main h3 .role{display:block;font-weight:400;font-size:16px;color:var(--ink-2);margin:2px 0 0}
+.cv-main h3 .year{display:block;font-weight:500;font-size:15px;color:var(--accent);font-variant-numeric:tabular-nums}
+.cv-main p{margin:0 0 12px;color:var(--ink-2)}
+.cv-main p strong{color:var(--ink);font-weight:600}
+.cv-main .note{color:var(--ink)}
+.cv-main ul{margin:0;padding-left:1.1em}
+.cv-main li{margin:0 0 9px;color:var(--ink-2)}
+.cv-main li::marker{color:var(--ink-3)}
+.cv-main li strong{color:var(--ink);font-weight:600}
+.cv-main li .year{color:var(--ink-3);font-size:15px;white-space:nowrap;margin-left:.3em}
+.cv-main code{font:500 14px/1 ui-monospace,'SF Mono',Menlo,monospace;color:var(--ink);background:var(--bg-2);border:1px solid var(--rule);padding:2px 6px;border-radius:4px;overflow-wrap:anywhere}
+.cv-main em{font-style:normal;color:var(--ink)}
+
+.foot{max-width:760px;margin:0 auto;padding:clamp(40px,7vh,72px) var(--gut) max(48px,calc(env(safe-area-inset-bottom,0px) + 32px));border-top:1px solid var(--rule)}
+.foot-line{margin:0 0 10px;color:var(--ink-2)}
+.mail{display:block;width:max-content;max-width:100%;font:800 clamp(36px,6vw,64px)/1 var(--display);text-decoration:none;overflow-wrap:anywhere;margin-bottom:24px}
+.links{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0;font:500 16px/1.4 var(--text)}
+.copy{margin:40px 0 0;font-size:14px;color:var(--ink-3)}
+
+@media (max-width:600px){.bar nav .wide{display:none}}
+@media print{
+  :root{--bg:#fff;--ink:#111;--ink-2:#333;--ink-3:#555;--accent:#1d3fb8;--rule:#ccc;--bg-2:#f3f3f3}
+  .bar,.skip,.foot .links,.copy{display:none}
+  body{font-size:12pt}
+}

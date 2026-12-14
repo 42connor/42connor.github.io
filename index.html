@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Connor Hood</title>
 <meta name="description" content="Connor Hood, AI systems engineer, San Francisco. Monet Shot, StyleFeatures, MCP servers, Common Ground.">
-<meta name="theme-color" content="#2c3a3a">
+<meta name="theme-color" content="#0f1011">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://42connor.github.io/">
 <meta property="og:type" content="profile">
@@ -17,528 +17,212 @@
 <meta name="twitter:creator" content="@SocialAcolyte">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&family=Libre+Caslon+Display&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="ornaments/paint/van-gogh-almond-blossom.webp">
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="hero.css">
-<link rel="stylesheet" href="stickers.css">
-<link rel="stylesheet" href="sections/opening.css">
-<link rel="stylesheet" href="sections/adelaide.css">
-<link rel="stylesheet" href="sections/studio.css">
-<link rel="stylesheet" href="sections/hackathons.css">
-<link rel="stylesheet" href="sections/systems.css">
-<link rel="stylesheet" href="sections/more.css">
-<link rel="stylesheet" href="sections/end.css">
-<script type="module" src="stickers.js"></script>
-<script>document.documentElement.classList.add('js')</script>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Red+Hat+Text:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="home.css">
 </head>
 <body>
 
-<!-- The painting: one canvas behind everything, crossfading section by section -->
-<div class="canvas" aria-hidden="true">
-  <div class="paint is-on" data-src="ornaments/paint/van-gogh-almond-blossom.webp" style="background-image:url(ornaments/paint/van-gogh-almond-blossom.webp)"></div>
-  <!-- Studio: Georges Demenÿ, [Fencer], 1906, gelatin silver print, The Met 2010.65 (291656), Open Access CC0; mount trimmed -->
-  <div class="paint paint-studio" data-src="ornaments/paint/studio-demeny-fencer.webp"></div>
-  <div class="paint paint-plate" data-src="ornaments/plate/brushed-steel.webp" data-engraving="ornaments/plate/schongauer-gabriel.webp" data-aspect=".6124" data-x=".72" data-h=".9"></div>
-  <div class="paint" data-src="ornaments/paint/hokusai-great-wave.webp"></div>
-  <div class="paint paint-plate" data-src="ornaments/plate/brushed-steel.webp" data-engraving="ornaments/plate/systems-riva-lines.webp" data-aspect=".9476" data-gold="1" data-cover data-y=".35"></div>
-  <div class="paint" data-src="ornaments/paint/turner-san-giorgio-sunset.webp"></div>
-  <!-- 6. The end: the lights go down (black, set in sections/end.css). His own footage is the footer's last take -->
-  <div class="paint paint-end" data-src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"></div>
-  <!-- 7. Adelaide and the crossing: James McNeill Whistler, Symphony in Grey and Green: The Ocean (1866–72, after his months in Valparaíso; The Frick Collection). Public domain, via Wikimedia Commons -->
-  <div class="paint paint-ocean" data-src="ornaments/paint/adelaide-whistler-ocean.webp"></div>
-  <div class="shade"></div>
-</div>
-<p class="credit" aria-hidden="true"><span class="credit-text">Vincent van Gogh, Almond Blossom</span></p>
-
-<!-- The start: shown only when the browser won't play sound until a click (sound.js) -->
-<button class="gate" type="button" aria-label="Enter, with sound"><span><i aria-hidden="true"></i>Enter</span></button>
-
-<header class="nav">
-  <a class="nav-name" href="#top">Connor Hood</a>
-  <nav class="nav-links" aria-label="Sections">
-    <a href="#studio">Studio</a>
-    <a href="#hackathons">Hackathons</a>
-    <a href="#work">Work</a>
-    <a href="#systems">Systems</a>
-    <a href="#more">More</a>
-  </nav>
-  <div class="nav-end">
+<header class="bar">
+  <a class="bar-name" href="#top">Connor Hood</a>
+  <nav aria-label="Sections">
+    <a class="wide" href="#work">Work</a>
+    <a class="wide" href="#systems">Systems</a>
     <a href="cv.html">CV</a>
     <a href="mailto:42connor@gmail.com">Email</a>
-  </div>
-  <button class="nav-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  </nav>
 </header>
 
-<div class="menu" id="menu" hidden>
-  <nav aria-label="Menu">
-    <a href="#studio">Studio</a>
-    <a href="#hackathons">Hackathons</a>
-    <a href="#work">Work</a>
-    <a href="#systems">Systems</a>
-    <a href="#more">More</a>
-    <a href="cv.html">CV</a>
-    <a href="mailto:42connor@gmail.com">Email</a>
-  </nav>
-</div>
+<main id="top">
 
-<!-- The route: one line drawn down the page, Adelaide to San Francisco and through every window (route.js) -->
-<div class="route" aria-hidden="true">
-  <svg class="route-svg" xmlns="http://www.w3.org/2000/svg">
-    <defs><mask id="route-gaps" maskUnits="userSpaceOnUse"><rect class="gap-all" fill="#fff"/><g class="gaps" fill="#000"></g></mask></defs>
-    <g mask="url(#route-gaps)">
-      <path class="ink ink-a"/>
-      <g class="sea-dots"></g>
-      <path class="ink ink-b"/>
-    </g>
-    <g class="rings"></g>
-    <circle class="pen" r="3.4"/>
-  </svg>
-  <div class="marks">
-    <p class="mark" data-mark="sf"><b>San Francisco</b></p>
-    <p class="mark" data-mark="ft"><b>Frontier Tower</b><span>2026</span></p>
-    <p class="mark" data-mark="8090"><b>8090</b><span>November 2026</span></p>
-  </div>
-  <div class="swallows"><img src="media/swallows.webp" width="380" height="253" alt="" decoding="async"></div>
-</div>
-
-<main>
-
-<!-- 1. Almond Blossom. "Hey, I am Connor": a Monet Shot cursor clicks the name and zooms; his photo rises from below -->
-<section class="open" id="top" data-paint="0" data-slow>
-  <div class="stage">
-    <h1 class="name">Hey, I am <span class="hx-target">Connor</span> <span class="role">AI systems engineer, San Francisco</span></h1>
-    <div class="hx hx-rec" aria-hidden="true">
-      <svg class="hx-cursor" viewBox="0 0 28 28" width="30" height="30"><path d="M6 3.5v19.2l4.9-4.6 3.1 7.1 3.4-1.5-3.1-6.9h6.6z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg>
-      <i class="hx-ripple"></i>
-    </div>
-    <figure class="piece piece-hero">
-      <div class="rise">
-        <div class="win win-hero">
-          <picture>
-            <source type="image/webp" srcset="media/hey-720.webp 720w, media/hey-1200.webp 1200w, media/hey-1800.webp 1800w" sizes="(max-width: 959px) 100vw, 52vw">
-            <img src="media/hey-1200.jpg" width="1200" height="900" alt="Connor in a green bike helmet, smiling at the camera">
-          </picture>
-        </div>
-      </div>
-    </figure>
-  </div>
-</section>
-
-<!-- 1a. Almond Blossom. In his own words, read along: one piece of writing that lights up word by word as you scroll -->
-<section class="says ra" id="hello" data-paint="0" aria-label="About Connor">
-  <div class="ra-stage">
-    <div class="say ra-text">
-      <div class="ra-row">
-        <p class="ra-p"><span class="ln">I am 22.</span> <span class="ln">As you can probably tell, I like coding.</span> <span class="ln">I like working on things that matter.</span> <span class="ln bridge">Sometimes those find me in unexpected places.</span></p>
-        <div class="ra-side">
-          <div class="ra-ph ra-bday stk" style="--tilt:7deg"><picture><source type="image/avif" srcset="media/stickers/kid-birthday-480.avif 480w, media/stickers/kid-birthday-900.avif 900w" sizes="(max-width: 959px) 30vw, 10vw"><img src="media/stickers/kid-birthday-480.png" width="711" height="900" loading="lazy" alt="Connor as a little kid in a paper birthday crown, grinning"></picture></div>
-          <div class="ra-ph ra-ryla stk" style="--tilt:-6deg"><picture><source type="image/avif" srcset="media/stickers/ryla-480.avif 480w, media/stickers/ryla-900.avif 900w" sizes="(max-width: 959px) 46vw, 15vw"><img src="media/stickers/ryla-480.png" width="702" height="848" loading="lazy" alt="Connor grinning, chalk on his hands, at a youth leadership camp in the Adelaide Hills"></picture></div>
-        </div>
-      </div>
-      <div class="ra-row">
-        <p class="ra-p"><span class="ln">While in India for a wedding, I managed to get my teeth into the <a href="https://www.ffe.org/">Foundation for Excellence</a> <span class="aside">(a charity that helps kids in India get into college!)</span></span> <span class="ln bridge">I go looking for moments like that.</span></p>
-        <div class="ra-side">
-          <div class="win ra-ph ra-ffe"><picture><source type="image/webp" srcset="media/ffe-720.webp 720w, media/ffe-1200.webp 1200w" sizes="(max-width: 959px) 56vw, 19vw"><img src="media/ffe-1200.jpg" width="1200" height="900" loading="lazy" alt="Connor pointing up at the Foundation for Excellence India Trust sign"></picture></div>
-          <div class="ra-ph ra-wedding stk" style="--tilt:8deg"><picture><source type="image/avif" srcset="media/stickers/wedding-480.avif 480w, media/stickers/wedding-900.avif 900w" sizes="(max-width: 959px) 34vw, 12vw"><img src="media/stickers/wedding-480.png" width="839" height="900" loading="lazy" alt="Connor at the wedding in India, hands together"></picture></div>
-          <div class="ra-ph ra-tuktuk stk" style="--tilt:-5deg"><picture><source type="image/avif" srcset="media/stickers/tuktuk-480.avif 480w, media/stickers/tuktuk-900.avif 900w" sizes="(max-width: 959px) 44vw, 16vw"><img src="media/stickers/tuktuk-480.png" width="900" height="658" loading="lazy" alt="Connor in a tuk-tuk in Delhi"></picture></div>
-        </div>
-      </div>
-      <div class="ra-row">
-        <p class="ra-p"><span class="ln">I am trying every day to be an <em>out&#8209;of&#8209;the&#8209;box</em> thinker.</span> <span class="ln bridge">It is a lot more fun with other people.</span></p>
-        <div class="ra-side">
-          <div class="ra-ph ra-snorkel stk" style="--tilt:7deg"><picture><source type="image/avif" srcset="media/stickers/snorkel-480.avif 480w, media/stickers/snorkel-900.avif 900w" sizes="(max-width: 959px) 40vw, 13vw"><img src="media/stickers/snorkel-480.png" width="673" height="900" loading="lazy" alt="Connor in a wetsuit with a snorkel in his mouth, making a peace sign"></picture></div>
-        </div>
-      </div>
-      <div class="ra-row">
-        <p class="ra-p"><span class="ln">And I have managed to make friends all over the globe, getting them to join in on my shenanigans, or joining in on theirs.</span></p>
-        <div class="ra-side ra-many">
-          <div class="win ra-ph"><picture><source type="image/webp" srcset="media/vietnam-720.webp 720w, media/vietnam-1200.webp 1200w" sizes="(max-width: 959px) 28vw, 9vw"><img src="media/vietnam-1200.jpg" width="1200" height="900" loading="lazy" alt="In a basket boat in Hoi An, Vietnam, with a friend"></picture></div>
-          <div class="win ra-ph"><picture><source type="image/webp" srcset="media/oakland-720.webp 720w, media/oakland-1200.webp 1200w" sizes="(max-width: 959px) 28vw, 9vw"><img src="media/oakland-1200.jpg" width="1200" height="1600" loading="lazy" alt="Connor and friends squeezed into a selfie on a rooftop in Oakland"></picture></div>
-          <div class="win ra-ph"><picture><img src="media/kz-kitchen-720.jpg" srcset="media/kz-kitchen-720.jpg 720w, media/kz-kitchen-1200.jpg 1200w" sizes="(max-width: 959px) 40vw, 13vw" width="1200" height="900" loading="lazy" alt="A selfie with friends round a kitchen table, pizza in the middle"></picture></div>
-          <div class="win ra-ph"><picture><img src="media/hallway-720.jpg" srcset="media/hallway-720.jpg 720w, media/hallway-1200.jpg 1200w" sizes="(max-width: 959px) 40vw, 13vw" width="1200" height="900" loading="lazy" alt="A grinning selfie with three friends in a hallway mirror"></picture></div>
-        </div>
+  <section class="hero band">
+    <div class="hero-head">
+      <h1>Connor Hood</h1>
+      <div class="hero-side">
+        <p class="hero-role">AI systems engineer in San Francisco, from Adelaide.</p>
+        <p class="links">
+          <a href="cv.html">CV</a>
+          <a href="mailto:42connor@gmail.com">42connor@gmail.com</a>
+          <a href="https://www.linkedin.com/in/connor-m-hood/">LinkedIn</a>
+          <a href="https://github.com/42connor">GitHub</a>
+          <a href="https://x.com/SocialAcolyte">X</a>
+        </p>
       </div>
     </div>
-  </div>
-</section>
+    <figure class="hero-pic">
+      <picture>
+        <source type="image/webp" srcset="media/evolve-720.webp 720w, media/evolve-1200.webp 1200w, media/evolve-1920.webp 1920w" sizes="(max-width: 1320px) 92vw, 1240px">
+        <img src="media/evolve-1200.jpg" width="1200" height="675" alt="Connor and Anushka holding Evolve second-place certificates with Chamath Palihapitiya, under a screen reading Second place goes to Common Ground">
+      </picture>
+      <figcaption><b>Second place</b> at Evolve, the 8090 hackathon, with Anushka and Chamath Palihapitiya. November 2026.</figcaption>
+    </figure>
+  </section>
 
-<!-- 1b. Whistler's Ocean (layer 7). Adelaide: where the route starts. One bow of stops, 2021 to 2025, then the line puts out to sea for San Francisco -->
-<section class="part part-start" id="adelaide" data-paint="7" aria-label="Adelaide">
-  <div class="ad-head">
-    <h2 class="sec reveal">Adelaide</h2>
-    <div class="ad-ph ad-kid stk" style="--tilt:6deg"><picture><source type="image/avif" srcset="media/stickers/kid-hoodie-480.avif 480w, media/stickers/kid-hoodie-900.avif 900w" sizes="(max-width: 959px) 24vw, 9vw"><img src="media/stickers/kid-hoodie-480.png" width="366" height="900" loading="lazy" alt="Connor as a kid in a red hoodie, a white hat and sunglasses"></picture></div>
-  </div>
-  <ol class="stops">
-    <li class="stop"><i class="tick"></i><b>BlueScope Steel</b><span>2021–22</span></li>
-    <li class="stop is-award"><i class="tick"></i><b>Queen Scout Award</b><span>2022</span><div class="ad-ph ad-medals stk" style="--tilt:-8deg"><picture><source type="image/avif" srcset="media/stickers/kid-medals-480.avif 480w, media/stickers/kid-medals-900.avif 900w" sizes="(max-width: 959px) 44vw, 17vw"><img src="media/stickers/kid-medals-480.png" width="866" height="856" loading="lazy" alt="Connor as a kid in a camo jacket, medals round his neck, holding up a CD"></picture></div></li>
-    <li class="stop"><i class="tick"></i><b>Coopers Brewery</b><span>2022–24</span></li>
-    <li class="stop"><i class="tick"></i><b>Senector</b><span>2023</span></li>
-    <li class="stop is-award"><i class="tick"></i><b>Rotary Youth Leadership Award</b><span>2023</span></li>
-    <li class="stop"><i class="tick"></i><b>Haigh’s Chocolates</b><span>2024</span></li>
-    <li class="stop is-award"><i class="tick"></i><b>National Volunteer Week</b><span>2024</span></li>
-    <li class="stop"><i class="tick"></i><b>Thermo Fisher Scientific</b><div class="ad-ph ad-coat stk" style="--tilt:-6deg"><picture><source type="image/avif" srcset="media/stickers/labcoat-480.avif 480w, media/stickers/labcoat-900.avif 900w" sizes="(max-width: 959px) 34vw, 14vw"><img src="media/stickers/labcoat-480.png" width="599" height="900" loading="lazy" alt="Connor in a lab coat and hairnet, thumbs up, on the production floor"></picture></div></li>
-    <li class="stop is-award"><i class="tick"></i><b>Scouts SA Special Service Award</b><span>2025</span></li>
-  </ol>
-  <div class="sea" aria-hidden="true"></div>
-</section>
+  <section class="band work" id="work" aria-labelledby="h-work">
+    <h2 id="h-work">Work</h2>
 
-<!-- 2. Demenÿ's Fencer (1906): motion capture before there was a word for it. The studio:
-     the room as one three-camera window, Frontier Tower beside his line, then what the rig makes (a body, a hand) -->
-<section class="part part-studio" id="studio" data-paint="1">
-  <h2 class="sec reveal">Studio</h2>
-  <div class="clips st-grid">
-    <p class="lead"><span class="bridge">Most days, though, I am building.</span> I built motion capture rigs in Australia &amp; the US (SF) and I started collecting my own 3D data to train robots to speak sign language!</p>
-    <figure class="piece piece-clips st-room">
-      <div class="win st-tri reveal">
-        <div class="clip"><video data-auto data-sound src="media/studio-rig.mp4" poster="media/studio-rig.jpg" muted loop playsinline preload="none" aria-label="The capture rig"></video></div>
-        <div class="clip"><video data-auto data-sound src="media/studio-ceiling.mp4" poster="media/studio-ceiling.jpg" muted loop playsinline preload="none" aria-label="Cameras on the ceiling"></video></div>
-        <div class="clip"><video data-auto src="media/studio-team.mp4" poster="media/studio-team.jpg" muted loop playsinline preload="none" aria-label="The team at work"></video></div>
+    <article class="proj">
+      <div class="proj-media">
+        <img src="media/rows/common-ground.webp" width="960" height="720" loading="lazy" alt="The Common Ground site">
       </div>
-      <figcaption class="label">
-        <p class="l-head"><b>Motion capture</b><span>2026</span><span>Frontier Tower AI floor</span></p>
-        <p class="l-line">The capture rig and a humanoid training-data pipeline (FreeMoCap, MuJoCo).</p>
-        <p class="l-links"><a href="https://frontiertower.io/">Frontier Tower</a></p>
-      </figcaption>
-    </figure>
-    <figure class="piece st-tower reveal">
-      <div class="win clip"><picture><source type="image/webp" srcset="media/studio-floor-720.webp 720w, media/studio-floor-1200.webp 1200w" sizes="(max-width: 959px) 62vw, 24vw"><img src="media/studio-floor-1200.jpg" width="1200" height="1600" loading="lazy" alt="The motion capture studio at Frontier Tower: cameras on tripods, the rig monitor, someone on the floor"></picture></div>
-    </figure>
-  </div>
-  <div class="st-made">
-    <figure class="piece st-body reveal">
-      <div class="win st-clip"><video data-auto src="media/avatar.mp4" poster="media/avatar.jpg" muted loop playsinline preload="none" aria-label="A captured body on screen"></video></div>
-    </figure>
-    <figure class="piece piece-hand reveal">
-      <div class="win st-clip"><video data-auto data-sound src="media/hand-model.mp4" poster="media/hand-model.jpg" muted loop playsinline preload="none" aria-label="A hand-model capture on screen"></video></div>
-      <figcaption class="label">
-        <p class="l-head"><b>Hand data</b><span>Ongoing</span><span>ML datasets</span></p>
-        <p class="l-line">Synchronous ASL hand-motion video for training.</p>
-      </figcaption>
-    </figure>
-  </div>
-</section>
-
-<!-- 3. Schongauer's Angel Gabriel engraved in brushed steel (plate.js), standing on the right of the plate.
-     Hackathons: the work lies on the steel to his left, as prints with contact shadows thrown by the
-     plate's light (sections/hackathons.js); the Common Ground site is a screen set into the plate.
-     8090 first (second place: the photo with Chamath, the pitch, the live site), then Impossibl (the demo, the night with Fabio) -->
-<section class="part part-evolve hk" id="hackathons" data-paint="2">
-  <h2 class="sec reveal">Hackathons</h2>
-  <p class="lead hk-lead"><span class="bridge">Shipping fast is the fun part.</span> I love demoing and competing at hackathons.</p>
-
-  <!-- 8090: second place -->
-  <div class="hk-win hk-8090">
-    <p class="lead hk-line">Recently I competed in 8090’s hackathon <span class="aside">(we won 2nd place!)</span></p>
-    <figure class="piece piece-chamath reveal">
-      <div class="win hk-print">
-        <picture>
-          <source type="image/webp" srcset="media/evolve-720.webp 720w, media/evolve-1200.webp 1200w, media/evolve-1920.webp 1920w" sizes="(max-width: 959px) 100vw, 50vw">
-          <img src="media/evolve-1200.jpg" width="1200" height="675" loading="lazy" alt="Connor and Anushka holding Evolve second-place certificates with Chamath Palihapitiya, under a screen reading Second place goes to Common Ground">
-        </picture>
+      <div class="proj-text">
+        <h3>Common Ground</h3>
+        <p class="meta">2026, second place at Evolve by 8090</p>
+        <p>A software factory for venture portfolios, built with Anushka and pitched on stage at 8090.</p>
+        <p class="links"><a href="https://common-ground-theta.vercel.app/">Site</a><a href="https://github.com/SocialAcolyte/8090-project-Anushka-Connor">GitHub</a></p>
       </div>
-      <figcaption class="label">
-        <p class="l-head"><b>Evolve</b><span>8090</span><span>November 2026</span></p>
-        <p class="l-line">With Anushka and Chamath Palihapitiya.</p>
-      </figcaption>
-    </figure>
-    <figure class="piece piece-pitch reveal">
-      <div class="win hk-print">
-        <picture>
-          <source type="image/webp" srcset="media/pitch-720.webp 720w, media/pitch-1200.webp 1200w, media/pitch-1790.webp 1790w" sizes="(max-width: 959px) 80vw, 30vw">
-          <img src="media/pitch-1200.jpg" width="1200" height="674" loading="lazy" alt="Connor presenting Common Ground at 8090">
-        </picture>
+    </article>
+
+    <article class="proj">
+      <div class="proj-media">
+        <video data-play src="media/monetshot-take.mp4" poster="media/monetshot-take.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-label="A Monet Shot take: a page recorded, zoomed on its clicks and framed on a painting"></video>
       </div>
-      <figcaption class="label"><p class="l-head"><span>Presenting Common Ground</span></p></figcaption>
-    </figure>
-    <figure class="piece piece-cg reveal">
-      <div class="win win-site hk-inset" data-site="https://common-ground-theta.vercel.app/" data-title="The Common Ground site, live"><img src="media/rows/common-ground.webp" width="960" height="720" loading="lazy" alt="The Common Ground site"></div>
-      <figcaption class="label">
-        <p class="l-head"><b>Common Ground</b><span>2026</span></p>
-        <p class="l-line">A software factory for venture portfolios.</p>
-        <p class="l-links"><a href="https://common-ground-theta.vercel.app/">Site</a><a href="https://github.com/SocialAcolyte/8090-project-Anushka-Connor">GitHub</a><span class="live">Live</span></p>
-      </figcaption>
-    </figure>
-  </div>
-
-  <!-- Impossibl: won. The demo, then the night with Fabio -->
-  <div class="hk-win hk-imp">
-    <p class="lead hk-line">I also won the Impossibl hackathon, and now Fabio is a great friend of mine.</p>
-    <figure class="piece piece-demo reveal">
-      <div class="win clip hk-print"><video data-auto data-sound src="media/demo-room.mp4" poster="media/demo-room.jpg" muted loop playsinline preload="none" aria-label="Demoing at the Impossibl hackathon"></video></div>
-      <figcaption class="label"><p class="l-head"><b>Impossibl</b><span>The demo</span></p></figcaption>
-    </figure>
-    <figure class="piece piece-fabio reveal">
-      <div class="win hk-print"><picture><img src="media/fabio-night-720.jpg" srcset="media/fabio-night-720.jpg 720w, media/fabio-night-1200.jpg 1200w" sizes="(max-width: 959px) 56vw, 24vw" width="900" height="1200" loading="lazy" alt="A late-night selfie with Fabio and the Impossibl crowd"></picture></div>
-      <figcaption class="label"><p class="l-head"><span>With Fabio</span></p></figcaption>
-    </figure>
-  </div>
-</section>
-
-<!-- 4. The Great Wave. Work: Monet Shot, then StyleFeatures -->
-<section class="part part-work" id="work" data-paint="3">
-  <h2 class="sec reveal">Work</h2>
-  <p class="lead lead-bridge">Outside of competitions, I make things just because.</p>
-  <p class="lead lead-art"><b>I love art.</b> I recently released 2 projects: one called StyleFeatures, and the other called Monet Shot.</p>
-  <figure class="piece piece-wide piece-monet reveal">
-    <div class="win win-take"><video data-auto src="media/monetshot-take.mp4" poster="media/monetshot-take.jpg" width="1600" height="900" muted loop playsinline preload="none" aria-label="A Monet Shot take: a StyleFeatures page recorded, zoomed on its clicks and framed on a painting"></video></div>
-    <figcaption class="label">
-      <p class="l-head"><b>Monet Shot</b><span>2026</span><span>macOS app</span></p>
-      <p class="l-line">A screen recorder that zooms on your clicks and frames every take on a painting.</p>
-      <p class="l-links"><a href="https://monetshot.pages.dev/">Site</a><a href="https://github.com/SocialAcolyte/monet-shot">GitHub</a><button class="copy" type="button" data-copy="brew install --cask monet-shot"><code>brew install --cask monet-shot</code></button></p>
-    </figcaption>
-  </figure>
-  <div class="piece piece-film reveal" id="stylefeatures">
-    <section class="film">
-      <div class="win win-film">
-        <video class="film-video" src="media/templates.mp4" poster="media/templates.jpg" muted loop playsinline preload="none"></video>
+      <div class="proj-text">
+        <h3>Monet Shot</h3>
+        <p class="meta">2026, macOS app, open source</p>
+        <p>A screen recorder that zooms on your clicks and frames every take on a painting.</p>
+        <p class="links"><a href="https://monetshot.pages.dev/">Site</a><a href="https://github.com/SocialAcolyte/monet-shot">GitHub</a></p>
+        <p class="cmd"><code>brew install --cask monet-shot</code></p>
       </div>
-      <div class="film-row">
-        <div class="label">
-          <p class="l-head"><b>StyleFeatures</b><span>2026</span><span>Web components</span></p>
-          <p class="l-line">88 living pieces drawn from paintings, plates, water, cloth and stone; 28 sites built from them.</p>
-          <p class="l-links"><a href="https://socialacolyte.github.io/stylefeatures/">Site</a><a href="https://github.com/SocialAcolyte/stylefeatures">GitHub</a></p>
-        </div>
-        <button class="film-play" type="button" aria-pressed="false"><span class="film-label">Watch with sound</span></button>
+    </article>
+
+    <article class="proj">
+      <div class="proj-media">
+        <img src="media/rows/stylefeatures.webp" width="960" height="720" loading="lazy" alt="The StyleFeatures site">
       </div>
-    </section>
-  </div>
+      <div class="proj-text">
+        <h3>StyleFeatures</h3>
+        <p class="meta">2026, web components, open source</p>
+        <p>88 living pieces drawn from paintings, plates, water, cloth and stone, and 28 sites built from them.</p>
+        <p class="links"><a href="https://socialacolyte.github.io/stylefeatures/">Site</a><a href="https://github.com/SocialAcolyte/stylefeatures">GitHub</a></p>
+      </div>
+    </article>
 
-  <div class="pond" data-slow>
-    <figure class="pad reveal" data-piece="koi-pond" style="--x:0%;--y:0vh;--w:48%;--a:16 / 9;--d:.05"><div class="win win-live"><img src="ornaments/sf/koi-pond.webp" alt="" loading="lazy"></div><figcaption>Koi pond<span class="live">Live</span></figcaption></figure>
-    <figure class="pad reveal" data-piece="kintsugi" style="--x:60%;--y:14vh;--w:32%;--a:5 / 4;--d:-.06"><div class="win win-live"><img src="ornaments/sf/kintsugi.webp" alt="" loading="lazy"></div><figcaption>Kintsugi<span class="live">Live</span></figcaption></figure>
-    <figure class="pad reveal" data-piece="murmuration" style="--x:12%;--y:66vh;--w:44%;--a:1.373;--d:.08"><div class="win win-live"><img src="ornaments/sf/murmuration.webp" alt="" loading="lazy"></div><figcaption>Murmuration<span class="live">Live</span></figcaption></figure>
-    <figure class="pad reveal" data-piece="lotus-leaf" style="--x:66%;--y:82vh;--w:30%;--a:1.18;--d:-.05"><div class="win win-live"><img src="ornaments/sf/lotus-leaf.webp" alt="" loading="lazy"></div><figcaption>Lotus leaf<span class="live">Live</span></figcaption></figure>
-    <figure class="pad reveal" data-piece="marbling" style="--x:3%;--y:132vh;--w:30%;--a:4 / 3;--d:.06"><div class="win win-live"><img src="ornaments/sf/marbling.webp" alt="" loading="lazy"></div><figcaption>Marbling<span class="live">Live</span></figcaption></figure>
-    <figure class="pad reveal" data-piece="ripple-pool" style="--x:44%;--y:144vh;--w:34%;--a:6 / 5;--d:-.04"><div class="win win-live"><img src="pieces/ripple-pool/poster.webp" alt="" loading="lazy"></div><figcaption>Ripple pool<span class="live">Live</span></figcaption></figure>
-  </div>
-  <p class="lead lead-open">They are both live and fully open source!</p>
-</section>
+    <article class="proj proj-mocap">
+      <div class="proj-media duo">
+        <video data-play src="media/studio-rig.mp4" poster="media/studio-rig.jpg" width="1080" height="1920" muted loop playsinline preload="none" aria-label="The capture rig at Frontier Tower"></video>
+        <video data-play src="media/hand-model.mp4" poster="media/hand-model.jpg" width="360" height="640" muted loop playsinline preload="none" aria-label="A hand-model capture on screen"></video>
+      </div>
+      <div class="proj-text">
+        <h3>Motion capture</h3>
+        <p class="meta">2026, Frontier Tower AI floor</p>
+        <p>Capture rigs in Australia and San Francisco, a humanoid training-data pipeline (FreeMoCap, MuJoCo), and my own ASL hand-motion data for teaching robots sign language.</p>
+        <p class="links"><a href="https://frontiertower.io/">Frontier Tower</a></p>
+      </div>
+    </article>
+  </section>
 
-<!-- 5. Systems, on a steel plate with NVIDIA's RIVA 128ZX die (1998) etched into it, its memory in gold (plate.js) -->
-<section class="part part-systems" id="systems" data-paint="4">
-  <h2 class="sec reveal">Systems</h2>
-  <p class="lead sys-lead"><span class="bridge">Not everything I build is art, though.</span></p>
-  <!-- QuickBooks: no window; the die's gold memory stands beside it on the plate -->
-  <div class="srv srv-qb reveal">
-    <h3 class="srv-name l-line">QuickBooks</h3>
-    <p class="l-head srv-meta"><span>MCP server</span><span>2025–</span><span>QuickBooks Enterprise</span><span>85+ company files</span><span>36 buildings</span></p>
-    <ul class="srv-does l-line">
-      <li>Monthly and year-to-date roll-ups from the live books</li>
-      <li>Bills, deposits, journal entries and bank reconciliations, each behind an approval</li>
-      <li>Approvals by text message</li>
-      <li>Texts to tenants in their own language, from templates, on a schedule</li>
-      <li>A personal link for everyone on the team</li>
-      <li>A board where the team posts what they need next</li>
+  <section class="band systems" id="systems" aria-labelledby="h-sys">
+    <h2 id="h-sys">Systems</h2>
+    <p class="lead"><span>Not everything I build is art, though. These are MCP servers and a data pipeline.</span></p>
+    <div class="sys-grid">
+      <article>
+        <h3>QuickBooks</h3>
+        <p class="meta">2025 to now, 85+ company files, 36 buildings</p>
+        <ul>
+          <li>Monthly and year-to-date roll-ups from the live books</li>
+          <li>Bills, deposits, journal entries and bank reconciliations, each behind an approval</li>
+          <li>Approvals by text message</li>
+          <li>Texts to tenants in their own language, on a schedule</li>
+        </ul>
+      </article>
+      <article>
+        <h3>Don't Die</h3>
+        <p class="meta">2026, private beta</p>
+        <ul>
+          <li>A wake time from your own body clock</li>
+          <li>One new habit at a time, only once the last one sticks</li>
+          <li>Every test watched from ordered to reviewed</li>
+          <li>Oura, Whoop, Withings, Apple Health and your calendar, through your own agent</li>
+        </ul>
+      </article>
+      <article>
+        <h3>NFBA 2027 pilot</h3>
+        <p class="meta">2026, Global Footprint Network</p>
+        <ul>
+          <li>A pipeline that loaded and checked ~31M rows of FAOSTAT data for the national footprint accounts</li>
+        </ul>
+        <p class="links"><a href="https://www.footprintnetwork.org/">Site</a></p>
+      </article>
+    </div>
+    <p class="also">Also Cubit for cubes and voxels, Factorio for the game server, and Work for Gmail and WhatsApp. <a href="https://github.com/SocialAcolyte">More on GitHub</a></p>
+  </section>
+
+  <section class="band more" aria-labelledby="h-more">
+    <h2 id="h-more">More</h2>
+    <ul class="rows">
+      <li>
+        <img src="media/fabio-night-720.jpg" width="900" height="1200" loading="lazy" alt="A late-night selfie with Fabio and friends after the Impossibl hackathon">
+        <div><h3>Impossibl hackathon</h3><p>Won. Fabio is a great friend now.</p></div>
+      </li>
+      <li>
+        <img src="media/rows/spaceflight-news.webp" width="960" height="720" loading="lazy" alt="Spaceflight News">
+        <div><h3>Spaceflight News</h3><p>Weekly. Co-founder, co-host and voice.</p><p class="links"><a href="https://www.youtube.com/@spaceflight_news">YouTube</a><a href="https://www.instagram.com/spaceflight_news/">Instagram</a></p></div>
+      </li>
+      <li>
+        <img src="media/rows/webpaper.webp" width="960" height="720" loading="lazy" alt="webpaper">
+        <div><h3>webpaper</h3><p>2025. A Chrome extension.</p><p class="links"><a href="https://socialacolyte.pages.dev/webpaper.html">Site</a></p></div>
+      </li>
+      <li>
+        <img src="media/rows/thesis.webp" width="960" height="720" loading="lazy" alt="The data-layer thesis">
+        <div><h3>Data-layer thesis</h3><p>2024. An essay.</p><p class="links"><a href="https://socialacolyte.pages.dev/buisness%20strategy.pdf">Read</a></p></div>
+      </li>
+      <li>
+        <img src="media/ffe-720.webp" width="1200" height="900" loading="lazy" alt="Connor pointing up at the Foundation for Excellence sign in India">
+        <div><h3>Foundation for Excellence</h3><p>A charity that helps kids in India get into college.</p><p class="links"><a href="https://www.ffe.org/">Site</a></p></div>
+      </li>
     </ul>
-  </div>
-  <figure class="piece piece-mcp srv srv-dd reveal">
-    <div class="win"><img src="media/rows/mcp.webp" width="960" height="720" loading="lazy" alt="The Don't Die site"></div>
-    <figcaption>
-      <h3 class="srv-name l-line">Don't Die</h3>
-      <p class="l-head srv-meta"><span>MCP server</span><span>2026</span><span>Private beta</span></p>
-      <ul class="srv-does l-line">
-        <li>A wake time from your own body clock</li>
-        <li>One new habit at a time, only once the last one sticks</li>
-        <li>Every test watched from ordered to reviewed, and chased when it stalls</li>
-        <li>Jet-lag plans around your flights</li>
-        <li>Fourteen-night trials on yourself, pooled across everyone</li>
-        <li>Biological age from a photo of your lab report</li>
-        <li>Oura, Whoop, Withings, Apple Health and your calendar, through your own agent</li>
-      </ul>
-    </figcaption>
-  </figure>
-  <div class="srv srv-nfba reveal">
-    <p class="lead sys-env">I also worked in environmental reporting, based on accounting reports I do at my day job.</p>
-    <h3 class="srv-name l-line">NFBA 2027 pilot</h3>
-    <p class="l-head srv-meta"><span>Global Footprint Network</span><span>2026</span></p>
-    <p class="l-line">A pipeline that loaded and checked ~31M rows of FAOSTAT data for the national footprint accounts.</p>
-    <p class="l-links"><a href="https://www.footprintnetwork.org/">Site</a></p>
-  </div>
-  <!-- Also: MCP servers on his machine with no public repo yet (~/cubit, ~/factorio-mcp, ~/work-mcp), so no links -->
-  <ul class="srv-also l-line reveal">
-    <li><b>Cubit</b><span>cubes and voxels</span></li>
-    <li><b>Factorio</b><span>the game server</span></li>
-    <li><b>Work</b><span>Gmail and WhatsApp</span></li>
-  </ul>
-</section>
+  </section>
 
-<!-- 6. Turner's San Giorgio at sunset. More: his line, then three windows at different depths
-     (Spaceflight News, webpaper running live, the thesis); then his closing lines. The last one
-     holds while night comes down over Turner's Venice, only his crescent moon left lit
-     (sections/more.js), and the End begins at night -->
-<section class="part part-more" id="more" data-paint="5">
-  <h2 class="sec reveal">More</h2>
-  <p class="lead">I am working on other projects as well.</p>
-  <div class="trio">
-    <figure class="piece more-sfn reveal">
-      <div class="win"><img src="media/rows/spaceflight-news.webp" width="960" height="720" loading="lazy" alt="Spaceflight News"></div>
-      <figcaption class="label">
-        <p class="l-head"><b>Spaceflight News</b><span>Weekly</span><span>Co-founder, co-host, voice</span></p>
-        <p class="l-links"><a href="https://www.youtube.com/@spaceflight_news">YouTube</a><a href="https://www.instagram.com/spaceflight_news/">Instagram</a></p>
-      </figcaption>
-    </figure>
-    <figure class="piece more-wp reveal">
-      <div class="win win-site" data-site="https://socialacolyte.pages.dev/webpaper.html" data-title="The webpaper site, live"><img src="media/rows/webpaper.webp" width="960" height="720" loading="lazy" alt="webpaper"></div>
-      <figcaption class="label">
-        <p class="l-head"><b>webpaper</b><span>2025</span><span>Chrome extension</span></p>
-        <p class="l-links"><a href="https://socialacolyte.pages.dev/webpaper.html">Site</a></p>
-      </figcaption>
-    </figure>
-    <figure class="piece more-thesis reveal">
-      <div class="win"><img src="media/rows/thesis.webp" width="960" height="720" loading="lazy" alt="The data-layer thesis"></div>
-      <figcaption class="label">
-        <p class="l-head"><b>Data-layer thesis</b><span>2024</span><span>Essay</span></p>
-        <p class="l-links"><a href="https://socialacolyte.pages.dev/buisness%20strategy.pdf">Read</a></p>
-      </figcaption>
-    </figure>
-  </div>
-  <div class="say say-end">
-    <p class="say-text say-mid">Usually I try to find high impact things that will make a big difference <span class="aside">(especially where I can rethink the arena from first principles).</span></p>
-  </div>
-  <div class="more-close">
-    <div class="more-hold">
-      <p class="more-last">If my career so far can be described as anything, it is someone who wants to help <span class="aside">(people, the west, humanity),</span> and wants to come up with new ways of doing things.</p>
+  <section class="band before" aria-labelledby="h-before">
+    <div class="before-pic">
+      <picture>
+        <source type="image/webp" srcset="media/labcoat-720.webp 720w, media/labcoat-1200.webp 1200w" sizes="(max-width: 760px) 92vw, 30vw">
+        <img src="media/labcoat-1200.jpg" width="1200" height="1600" loading="lazy" alt="Connor in a lab coat and hairnet on the production floor, two thumbs up">
+      </picture>
     </div>
-  </div>
-</section>
+    <div class="before-text">
+      <h2 id="h-before">Before San Francisco</h2>
+      <p class="lead">Adelaide, on the production floor and in Scouts.</p>
+      <div class="before-lists">
+        <div>
+          <h3>Production floor</h3>
+          <ul class="yrs">
+            <li><span>Thermo Fisher Scientific</span><span></span></li>
+            <li><span>Haigh's Chocolates</span><span>2024</span></li>
+            <li><span>Senector</span><span>2023</span></li>
+            <li><span>Coopers Brewery</span><span>2022–24</span></li>
+            <li><span>BlueScope Steel</span><span>2021–22</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Scouts and awards</h3>
+          <ul class="yrs">
+            <li><span>Scouts SA Special Service Award</span><span>2025</span></li>
+            <li><span>National Volunteer Week</span><span>2024</span></li>
+            <li><span>Rotary Youth Leadership Award</span><span>2023</span></li>
+            <li><span>Queen Scout Award</span><span>2022</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
 
 </main>
 
-
-<!-- 7. The end (sections/end.css, sections/end.js). The lights go down (painting layer 6 is black) and the
-     colophon rolls as end credits, roles left of the route's line and names right of it, the line
-     running down between them. Then the last take: one window of his own footage rises from below
-     with his name under it, the Monet Shot cursor from the opening glides in and clicks it on the
-     song's last breath, and it opens to fill the screen with its own sound, holding on its last frame.
-     Credits for the art behind each section go in the "Art" list below, one line each. -->
-<footer class="foot end" id="end" data-paint="6" aria-label="Credits and contact">
-  <div class="end-roll">
-    <div class="cr-list">
-      <i class="cr-spine" data-route aria-hidden="true"></i>
-      <div class="cr">
-        <h3>Work</h3>
-        <ul>
-          <li><a href="https://monetshot.pages.dev/">Monet Shot</a></li>
-          <li><a href="https://socialacolyte.github.io/stylefeatures/">StyleFeatures</a></li>
-          <li><a href="https://common-ground-theta.vercel.app/">Common Ground</a></li>
-          <li><a href="https://github.com/SocialAcolyte">MCP servers</a></li>
-          <li><a href="https://www.footprintnetwork.org/">NFBA 2027 pilot</a></li>
-          <li><a href="https://frontiertower.io/">Motion capture</a></li>
-        </ul>
-      </div>
-      <div class="cr">
-        <h3>Production floor</h3>
-        <ul>
-          <li>Thermo Fisher Scientific</li>
-          <li>Haigh's Chocolates <span>2024</span></li>
-          <li>Senector <span>2023</span></li>
-          <li>Coopers Brewery <span>2022–24</span></li>
-          <li>BlueScope Steel <span>2021–22</span></li>
-        </ul>
-      </div>
-      <div class="cr">
-        <h3>Scouts and awards</h3>
-        <ul>
-          <li>Scouts SA Special Service Award <span>2025</span></li>
-          <li>National Volunteer Week <span>2024</span></li>
-          <li>Rotary Youth Leadership Award <span>2023</span></li>
-          <li>Queen Scout Award <span>2022</span></li>
-        </ul>
-      </div>
-      <div class="cr">
-        <h3>Music</h3>
-        <ul>
-          <li>Jaago <span>Lifafa</span></li>
-        </ul>
-      </div>
-      <div class="cr">
-        <h3>Art</h3>
-        <ul class="cr-art">
-          <li>Vincent van Gogh <span>Almond Blossom, public domain</span></li>
-          <li>James McNeill Whistler <span>Symphony in Grey and Green: The Ocean, The Frick Collection, public domain</span></li>
-          <li>Georges Demenÿ <span>Fencer, 1906, The Met, CC0</span></li>
-          <li>Martin Schongauer <span>The Annunciation: The Angel Gabriel, The Met, CC0</span></li>
-          <li>Katsushika Hokusai <span>The Great Wave off Kanagawa, public domain</span></li>
-          <li>NVIDIA RIVA 128ZX die, 1998 <span>photograph by Fritzchens Fritz, CC0</span></li>
-          <li>J. M. W. Turner <span>San Giorgio, sunset, public domain</span></li>
-          <li>Brushed steel <span>photograph by Gordeonbleu, Wikimedia Commons, public domain</span></li>
-        </ul>
-      </div>
-      <div class="cr">
-        <h3>Live pieces</h3>
-        <ul>
-          <li><a href="pieces/koi-pond/CREDITS.md">Koi pond</a></li>
-          <li><a href="pieces/kintsugi/CREDITS.md">Kintsugi</a></li>
-          <li><a href="pieces/murmuration/CREDITS.md">Murmuration</a></li>
-          <li><a href="pieces/lotus-leaf/CREDITS.md">Lotus leaf</a></li>
-          <li><a href="pieces/marbling/CREDITS.md">Marbling</a></li>
-          <li><a href="pieces/ripple-pool/CREDITS.md">Ripple pool</a> <span>code MIT, pictures credited with each</span></li>
-        </ul>
-      </div>
-      <div class="cr">
-        <h3>Elsewhere</h3>
-        <ul>
-          <li><a href="mailto:42connor@gmail.com">Email</a></li>
-          <li><a href="https://www.linkedin.com/in/connor-m-hood/">LinkedIn</a></li>
-          <li><a href="https://github.com/42connor">GitHub</a></li>
-          <li><a href="https://github.com/SocialAcolyte">GitHub (projects)</a></li>
-          <li><a href="https://x.com/SocialAcolyte">X</a></li>
-          <li><a href="https://socialacolyte.pages.dev/">socialacolyte.pages.dev</a></li>
-        </ul>
-      </div>
-      <div class="cr">
-        <h3>This site</h3>
-        <ul>
-          <li><a href="cv.html">CV</a></li>
-          <li>San Francisco <time class="sf-time">--:--</time></li>
-          <li><button data-music type="button">Play the music</button></li>
-          <li><a href="#top" class="to-top">Back to top</a></li>
-        </ul>
-      </div>
-    </div>
-    <p class="cr-c">© 2026 Connor Hood</p>
-  </div>
-
-  <div class="end-take end-in">
-    <div class="end-screen">
-      <!-- THE FOOTAGE. Placeholder: studio-ceiling, a clip already on the site with its own sound, standing in
-           until Connor sends his. To swap, change this one line. A photo works too: <img class="end-film" src="media/….jpg" alt=""> -->
-      <video class="end-film" src="media/studio-ceiling.mp4" poster="media/studio-ceiling.jpg" playsinline muted preload="none"></video>
-    </div>
-    <button class="end-frame" type="button" aria-label="Play the last take"></button>
-    <div class="end-card">
-      <p class="end-name">Connor Hood</p>
-      <p class="end-role">AI systems engineer, San Francisco. From Adelaide.</p>
-      <a class="end-mail" href="mailto:42connor@gmail.com">42connor@gmail.com</a>
-    </div>
-    <div class="hx-rec end-rec" aria-hidden="true">
-      <svg class="hx-cursor" viewBox="0 0 28 28" width="30" height="30"><path d="M6 3.5v19.2l4.9-4.6 3.1 7.1 3.4-1.5-3.1-6.9h6.6z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg>
-      <i class="hx-ripple"></i>
-    </div>
-  </div>
+<footer class="band foot">
+  <h2>Get in touch</h2>
+  <a class="mail" href="mailto:42connor@gmail.com">42connor@gmail.com</a>
+  <p class="links foot-links">
+    <a href="cv.html">CV</a>
+    <a href="https://www.linkedin.com/in/connor-m-hood/">LinkedIn</a>
+    <a href="https://github.com/42connor">GitHub</a>
+    <a href="https://github.com/SocialAcolyte">GitHub (projects)</a>
+    <a href="https://x.com/SocialAcolyte">X</a>
+    <a href="https://socialacolyte.pages.dev/">socialacolyte.pages.dev</a>
+  </p>
+  <p class="copy">© 2026 Connor Hood</p>
 </footer>
 
-<div class="dock">
-  <button id="auto" type="button" aria-pressed="true" aria-label="Autoscroll">Auto <i></i></button>
-  <button class="sound" type="button" aria-pressed="false" aria-label="Music"><span class="sound-label">Music</span> <span class="bars"><i></i><i></i><i></i><i></i></span></button>
-</div>
-
-<script type="module" src="sound.js"></script>
-<script type="module" src="autoscroll.js"></script>
-<script type="module" src="main.js"></script>
-<script type="module" src="gild.js"></script>
-<script type="module" src="plate.js"></script>
-<script type="module" src="says.js"></script>
-<script type="module" src="hero.js"></script>
-<script type="module" src="route.js"></script>
-<script type="module" src="swallows.js"></script>
-<script type="module" src="sections/opening.js"></script>
-<script type="module" src="sections/adelaide.js"></script>
-<script type="module" src="sections/studio.js"></script>
-<script type="module" src="sections/hackathons.js"></script>
-<script type="module" src="sections/systems.js"></script>
-<script type="module" src="sections/more.js"></script>
-<script type="module" src="sections/end.js"></script>
+<script src="home.js" defer></script>
 </body>
 </html>

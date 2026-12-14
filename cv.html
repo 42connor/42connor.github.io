@@ -2,55 +2,28 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Connor Hood, CV</title>
     <meta name="description" content="CV of Connor Hood, AI systems engineer: agentic automation on live financial and scientific data, ML datasets and software.">
-    <meta name="theme-color" content="#f4efdf">
+    <meta name="theme-color" content="#0f1011">
     <link rel="canonical" href="https://42connor.github.io/cv.html">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;1,400&family=Libre+Caslon+Display&display=swap">
-    <link rel="stylesheet" href="site.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Red+Hat+Text:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+    <link rel="stylesheet" href="cv.css">
 </head>
-<body class="cv" id="top">
+<body id="top">
 <a class="skip" href="#cv">Skip to the CV</a>
-<!-- The bar: always there. Dark over the films and paintings, light on paper -->
-<header class="nav" data-tone="light">
-    <a class="nav-mark" href="./" aria-label="Connor Hood, home">Connor Hood</a>
-    <nav class="nav-links" aria-label="Sections">
-        <a href="./#studio">Studio</a>
-        <a href="./#hackathons">Hackathons</a>
-        <a href="./#work">Work</a>
-        <a href="./#systems">Systems</a>
-        <a href="./#more">More</a>
-    </nav>
-    <div class="nav-end">
-        <button class="nav-cv" type="button" onclick="print()">Print / PDF</button>
-        <a class="nav-cta" href="mailto:42connor@gmail.com">Email me</a>
-        <button class="nav-menu" type="button" aria-expanded="false" aria-controls="menu"><span>Menu</span><i aria-hidden="true"></i></button>
-    </div>
-    <i class="nav-progress" aria-hidden="true"></i>
-</header>
-
-<!-- Phones: the menu is a page of its own -->
-<div class="menu" id="menu" aria-label="Menu">
-    <nav class="menu-links" aria-label="Sections">
-        <a href="./#studio">Studio</a>
-        <a href="./#hackathons">Hackathons</a>
-        <a href="./#work">Work</a>
-        <a href="./#systems">Systems</a>
-        <a href="./#more">More</a>
-    </nav>
-    <p class="menu-small">
-        <a href="cv.html">CV</a>
+<header class="bar">
+    <a class="bar-name" href="./">Connor Hood</a>
+    <nav aria-label="Site">
+        <a class="wide" href="./#work">Work</a>
+        <a class="wide" href="./#systems">Systems</a>
+        <button type="button" onclick="print()">Print</button>
         <a href="mailto:42connor@gmail.com">Email</a>
-        <a href="https://www.linkedin.com/in/connor-m-hood/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://github.com/42connor" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://x.com/SocialAcolyte" target="_blank" rel="noopener">X</a>
-    </p>
-</div>
-
+    </nav>
+</header>
 
 <main class="cv-main" id="cv">
     <header class="cv-head">
@@ -181,47 +154,19 @@
         </section>
 
 </main>
-<footer class="close cv-foot">
-    <div class="foot">
-        <div class="foot-id">
-            <p class="foot-mark">Connor Hood</p>
-            <p class="foot-about">AI systems engineer. Data, agents, and the tools around them.</p>
-            <p class="foot-clock">San Francisco, <time id="sf-time">&nbsp;</time></p>
-        </div>
-        <nav class="foot-col" aria-label="Work">
-            <h3>Work</h3>
-            <a href="https://monetshot.pages.dev/" target="_blank" rel="noopener">Monet Shot</a>
-            <a href="https://socialacolyte.github.io/stylefeatures/" target="_blank" rel="noopener">StyleFeatures</a>
-            <a href="./#work">MCP servers</a>
-            <a href="https://common-ground-theta.vercel.app/" target="_blank" rel="noopener">Common Ground</a>
-            <a href="https://socialacolyte.pages.dev/webpaper.html" target="_blank" rel="noopener">webpaper</a>
-            <a href="https://www.youtube.com/@spaceflight_news" target="_blank" rel="noopener">Spaceflight News</a>
-        </nav>
-        <nav class="foot-col" aria-label="Elsewhere">
-            <h3>Elsewhere</h3>
-            <a href="https://www.linkedin.com/in/connor-m-hood/" target="_blank" rel="noopener">LinkedIn</a>
-            <a href="https://github.com/42connor" target="_blank" rel="noopener">GitHub</a>
-            <a href="https://github.com/SocialAcolyte" target="_blank" rel="noopener">GitHub, SocialAcolyte</a>
-            <a href="https://x.com/SocialAcolyte" target="_blank" rel="noopener">X</a>
-            <a href="https://socialacolyte.github.io/" target="_blank" rel="noopener">socialacolyte.github.io</a>
-            <a href="https://www.instagram.com/spaceflight_news/" target="_blank" rel="noopener">Instagram</a>
-        </nav>
-        <nav class="foot-col" aria-label="This site">
-            <h3>This site</h3>
-            <a href="./">Home</a>
-            <a href="mailto:42connor@gmail.com">Email</a>
-                        <a href="#top">Back to the top &uarr;</a>
-        </nav>
-    </div>
-
-    <div class="foot-base">
-        <span>&copy; 2026 Connor Hood</span>
-        <span>Music: &ldquo;Jaago&rdquo; by Lifafa</span>
-        <span>Muybridge, <i>The Horse in Motion</i>, 1878</span>
-        <span>Paintings by Monet, Van Gogh, Hokusai and Homer, public domain</span>
-        <span>Made by hand, no frameworks</span>
-    </div>
+<footer class="foot">
+    <p class="foot-line">AI systems engineer in San Francisco, from Adelaide.</p>
+    <a class="mail" href="mailto:42connor@gmail.com">42connor@gmail.com</a>
+    <p class="links">
+        <a href="./">Home</a>
+        <a href="https://www.linkedin.com/in/connor-m-hood/">LinkedIn</a>
+        <a href="https://github.com/42connor">GitHub</a>
+        <a href="https://github.com/SocialAcolyte">GitHub (projects)</a>
+        <a href="https://x.com/SocialAcolyte">X</a>
+        <a href="https://www.youtube.com/@spaceflight_news">Spaceflight News</a>
+        <a href="https://socialacolyte.pages.dev/webpaper.html">webpaper</a>
+    </p>
+    <p class="copy">© 2026 Connor Hood</p>
 </footer>
-<script src="nav.js" defer></script>
 </body>
 </html>
